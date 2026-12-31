@@ -2,6 +2,8 @@
 
 [Browse the icons](https://vampiric.dev/icons/) and use the slug without the `vi-` prefix. Includes 15,303 still images and 29 motion variants from Vampiric Icons 1.5.8.
 
+The CLI skips the [local setup](https://github.com/VampiricHQ/web/blob/main/CONTRIBUTING.md#extension-setup) prompt because [setup.blood](setup.blood) declares no tasks. The catalog is embedded at build time. There are no assets to copy.
+
 In a generated HTML app with a CLI that lists `icons` in `vamp docs extensions`, run
 
 ```sh

@@ -1,0 +1,5 @@
+namespace vamp_icons.setup
+
+pub const SUMMARY: str = ""
+
+// The catalog is compiled into the application.
