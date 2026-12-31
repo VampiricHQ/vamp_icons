@@ -1,0 +1,30 @@
+namespace vamp_icons
+
+// Only the bundled SVG bytes may become a trusted data URL.
+priv fn lookup(key: str) -> Option<str> {
+    for row in records(key).lines() {
+        let pair = row.split_once(" ") ?? continue
+        if pair.before == key { return .Some(pair.after.clone()) }
+    }
+    .None
+}
+
+pub struct Options {
+    alt: str = ""
+    size: u64 = 24
+    motion: bool = false
+}
+
+/// Use an empty alt beside visible text. Unknown names render nothing.
+pub fn icon(name: str, options: Options = Options {}) -> html.Html {
+    let buffer = html.Buffer.new()
+    let animated: Option<str> = if options.motion { lookup("motion/$name") } else { .None }
+    let data = animated ?? (lookup("still/$name") ?? return buffer.finish())
+    buffer.void_element_with("img", |mut tag: html.Tag| -> () {
+        tag.url("src", html.Url.raw_trusted("data:image/svg+xml;base64,$data"))
+        tag.attr("alt", options.alt)
+        tag.attr("width", "${options.size}")
+        tag.attr("height", "${options.size}")
+    })
+    buffer.finish()
+}

@@ -1,0 +1,19 @@
+namespace vamp_icons
+
+test "original and adapted icons render offline with escaped labels" {
+    for name in ["bat", "night-search", "search", "tabler-home", "mdi-home", "mdi-zodiac-pisces"] {
+        let image = icon(name, alt: "A & B", size: 18).into_str()
+        assert image.contains("data:image/svg+xml;base64,PHN2Zy")
+        assert image.contains("alt=\"A &amp; B\"")
+        assert image.contains("width=\"18\"") && image.contains("height=\"18\"")
+    }
+}
+
+test "motion falls back to stills and missing names do not create markup" {
+    assert icon("bat").as_str().contains("alt=\"\"")
+    assert icon("bat", motion: true).into_str() == icon("bat").into_str()
+    let moving = icon("vampiric-web", motion: true)
+    assert !moving.is_empty() && moving.as_str() != icon("vampiric-web").as_str()
+    assert icon("unknown").is_empty()
+    assert icon("bat\" onerror=\"").is_empty()
+}

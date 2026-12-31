@@ -1,0 +1,5 @@
+Package {
+    name: "pack_icons"
+    entry: "pack_icons.main"
+    caps: [.Fs]
+}

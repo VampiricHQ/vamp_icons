@@ -1,0 +1,26 @@
+namespace pack_icons
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    let out = "namespace vamp_icons\n\n// Generated from Vampiric Icons 1.5.8 by tools/main.blood. See NOTICES.txt.\npriv fn records(key: str) -> str {\n"
+    let rows: Vec<str> = []
+    for family in ["still", "motion"] {
+        for entry in std.sys.Fs.list("../source/$family")? {
+            let name = entry.name.strip_suffix(".svg") ?? continue
+            rows.push("$family/$name")
+        }
+    }
+    rows.sort()
+    let block = ""
+    let count = 0u64
+    for key in rows {
+        let bytes = std.sys.Fs.read("../source/$key.svg")?
+        block.push("$key ${std.enc.base64_str(bytes, .Standard)}\n")
+        count += 1
+        if count % 32 == 0 || count == rows.len() {
+            out.push("    if key <= \"$key\" { return r#\"$block\"# }\n")
+            block = ""
+        }
+    }
+    out.push("    \"\"\n}\n")
+    std.sys.write_text("../catalog.blood", out)?
+}
