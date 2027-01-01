@@ -9,6 +9,17 @@ test "original and adapted icons render offline with escaped labels" {
     }
 }
 
+test "Cloud services have individual motion and still variants distinct from the websites" {
+    for service in ["site", "hosting", "backend", "storage"] {
+        let name = "vampiric-cloud-$service"
+        let still = icon(name)
+        let motion = icon(name, motion: true)
+        assert !still.is_empty() && !motion.is_empty() && still.as_str() != motion.as_str()
+        assert still.as_str() != icon("vampiric-site").as_str()
+        assert still.as_str() != icon("vampiriccloud-site").as_str()
+    }
+}
+
 test "motion falls back to stills and missing names do not create markup" {
     assert icon("bat").as_str().contains("alt=\"\"")
     assert icon("bat", motion: true).into_str() == icon("bat").into_str()

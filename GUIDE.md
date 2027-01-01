@@ -6,6 +6,8 @@ Run `vamp add icons` in an HTML app. The package embeds its catalog at build tim
 
 Browse the [icon library](https://vampiric.dev/icons/) and copy the slug. Drop the `vi-` prefix if the catalog shows a CSS class. For example, use `bat` for `vi-bat`. Package v0.0.1 includes 15,303 still icons and 29 motion variants from the 1.5.8 artwork release.
 
+The main branch also includes the Cloud service marks from artwork 1.5.10. Pair `vampiric-cloud-site`, `vampiric-cloud-hosting`, `vampiric-cloud-backend` or `vampiric-cloud-storage` with the matching service name. The existing `vampiric-site` and `vampiriccloud-site` slugs identify the Web and Cloud websites.
+
 The CLI adds `extension_icon` in `app/pages/vamp_icons.blood`. If you installed the Blood package directly, call `vamp_icons.icon` with the same arguments.
 
 ## Label the control

@@ -1,7 +1,7 @@
 namespace pack_icons
 
 pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
-    let out = "namespace vamp_icons\n\n// Generated from Vampiric Icons 1.5.8 by tools/main.blood. See NOTICES.txt.\npriv fn records(key: str) -> str {\n"
+    let out = "namespace vamp_icons\n\n// Generated from Vampiric Icons 1.5.10 by tools/main.blood. See NOTICES.txt.\npriv fn records(key: str) -> str {\n"
     let rows: Vec<str> = []
     for family in ["still", "motion"] {
         for entry in std.sys.Fs.list("../source/$family")? {
